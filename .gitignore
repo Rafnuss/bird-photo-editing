@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+# photos, renders and review outputs never belong in the repo
+*.jpg
+*.jpeg
+*.JPG
+*.NEF
+*.dng
+*.tif
+*.tiff
+decisions*.json
+series.json
+review*/
+out/
