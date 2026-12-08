@@ -24,7 +24,7 @@ A before/after must use the same kind of render on both sides: both `export_phot
 Background, kept for reference:
 - In LrC ≥ 14.4, Denoise is applied in place on the raw (no DNG). The amount can be changed later. Raw Details is included.
 - **Cost:** the pixel data goes into `<catalog>.lrcat-data`, ~5 MB per photo for Denoise and more with Raw Details/Super Resolution. It can't be purged. For 700 photos, expect several GB: tell the user before running it on a whole shoot.
-- **Order:** run it before Remove/heal and before masks. AI masks work better on a clean image, and Remove has to be regenerated after Denoise. Denoise can shift the shadow tones, so re-check Shadows, Clarity and Dehaze afterwards.
+- **Order:** run it before Remove/heal and before masks, and wait until Lightroom's background Denoise compute is finished. An AI mask (subject/sky/background) made before Denoise, or before its amount changes, becomes outdated: the next export opens a modal **"AI Updates Recommended"** dialog that blocks every MCP call until someone clicks it (pass 3, 2026-12-08). If masks were already made, ask the user to click Export with "Update affected photos" ticked (that recomputes the mask on the denoised image), or to update the masks in Develop before exporting. AI masks work better on a clean image, and Remove has to be regenerated after Denoise. Denoise can shift the shadow tones, so re-check Shadows, Clarity and Dehaze afterwards.
 - **Amount:** use the table above, then look at the head at 100%.
 
 - If a head looks waxy at 100%, lower that photo's amount by 10 and tell the user; never turn Denoise off.

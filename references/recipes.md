@@ -110,13 +110,19 @@ Global Shadows +70…+80 is not enough when the head is in its own shadow (Black
 
 | Case | Subject mask | Examples |
 |---|---|---|
-| Head/eye lost in black, shade or backlight | exposure +0.5, shadows +60, blacks +25, texture +10 | Black Catbird, Melodious Blackbird, Lesson's Motmot in deep shade, Black-cowled Oriole |
-| Head dark but some detail | exposure +0.4, shadows +50, blacks +20, texture +8 | backlit woodpecker underside, night-heron in flight, oriole in shade |
+| Head/eye lost in black, shade | exposure +0.3, shadows +45, blacks +5, texture +10 | Black Catbird in shade |
+| Black bird, head dark but plumage reads | exposure +0.15…+0.2, shadows +30…+35, blacks −5, texture +8 | Melodious Blackbird, Black-cowled Oriole (all-black side) |
+| Dark brown/grey head in shade | exposure +0.2, shadows +30, blacks 0, texture +8 | Golden-fronted Woodpecker head in shade |
+| Black-and-yellow bird, head partly in sun | exposure +0.4, shadows +50, blacks +20, highlights −25 | Black-cowled Oriole RN0_9279 |
 | Mostly reads, eye a bit lost | exposure +0.3, shadows +40, blacks +15, texture +5 | Common Black Hawk in side light |
+| Night or high-ISO bird in flight, head dark | exposure +0.4, shadows +50, blacks +20 (with Denoise 75) | Yellow-crowned Night-Heron at dusk |
+| Backlit bird against white sky | **no lift**: at most shadows +15, blacks −10 | woodpecker underside against overcast sky: a lift washed it out |
 | Head and eye already read | **no mask** | sunlit hawks, birds in good light (RN0_1958 Green Heron was better before a push) |
+
+**First try was too strong (pass 3, 2026-12-08):** exposure +0.5 / shadows +60 / **blacks +25** turned the Melodious Blackbird and an oriole blue-grey, the catbird slate, and washed out two woodpeckers. Positive Blacks in the mask is what greys a black bird: keep mask Blacks ≤ +5 on black birds and lift with Shadows instead. Always compare the head before/after at 100% on the export.
 
 - **Black-and-yellow birds** (orioles): add highlights −25 to the mask so the yellow does not clip while the black lifts.
 - **Black birds in flight** against the sky (vultures, frigatebirds, black hawks overhead): no lift mask. A silhouette with a readable head is fine; see the flight recipe above (they stay black).
-- The bird must still read as black: if it turns grey or brown, drop blacks to +15 and shadows to +40.
+- The bird must still read as black: if it turns grey or blue-grey, lower mask Blacks first (to −5), then Exposure.
 - A mask lift on a high-ISO photo needs the higher Denoise row (detail.md).
 
