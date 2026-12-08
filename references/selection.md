@@ -22,7 +22,8 @@ Selection comes **before** editing: only picks get edited, and every pick costs 
    - behaviour (feeding, calling, display, with prey)
    - ID features visible in only that frame (bill, legs, eye colour, wing bars, rump)
    - habitat context (a wide frame showing where it was)
-3. **Near-duplicates**: same bird, same pose, same framing, seconds apart. Keep **one**, the best by this order:
+3. **Near-duplicates, strictly**: two photos are duplicates only when a viewer would see **the same picture**: same bird, same position in the frame, same pose (head, bill, wings, legs), same background and framing. Time is never evidence on its own: a burst taken in the same second can hold three different pictures, and two frames minutes apart can be the same. Another pose, head turn, zoom, framing, a second bird or different light means **both stay**. When in doubt, keep both. (Mexico 2026: a first pass that grouped by time and "similar" frames suggested 326 drops out of 888; the user rejected it as "way too many". The strict rule gave 10, which the user accepted unchanged.)
+   Among true duplicates, keep **one**, the best by this order:
    1. sharp eye (check at 100%: `get_photo_preview` with a `region` on the head, or `get_photo_stats` sharpness as a first sort)
    2. head angle: turned toward the camera or in profile, not away; eye catchlight
    3. nothing over the eye or the body (twigs, leaves)
@@ -36,9 +37,9 @@ Selection comes **before** editing: only picks get edited, and every pick costs 
 A **series** = one species at one place and time, which in practice means one species within one eBird checklist. A gap of more than about 30 min, or a new checklist, starts a new series, even for the same species.
 
 1. **Time order and bursts.** Read capture times from a catalog copy (sqlite `Adobe_images.captureTime`). Correct the camera clock first, if it is wrong (for the Mexico trip: +3 years, −6 h −1 min in Quintana Roo, −7 h −1 min in Yucatán). A gap ≤ 90 s = same burst.
-2. **Checklist.** Give each photo the latest checklist that started before it in its region, with a 2-minute margin (photos can be taken just before the user starts the checklist). Photos more than ~2 h after the last checklist start of the day, or before the first one, go to "no checklist".
+2. **Checklist.** Give each photo the latest checklist that started no later than 2 minutes after it (photos can be taken just before the user starts the checklist). A photo goes to "no checklist" only if it is more than 3 h after that checklist's start **and** its species is not on that checklist (long checklists run for hours). Non-birds go to their own folder.
 3. **Species by eye.** Bursts are not species. Build contact sheets (48 per sheet) from fast thumbnails and tag each photo with a species code (eBird 6-letter code, e.g. `leasan`). Split a burst when the species changes, and merge bursts of the same species in the same checklist. A subagent can do the tagging from the sheets; check its uncertain ones yourself.
-4. **Within a series**, group near-duplicates (same pose and framing, usually ≤ 10 s apart) to make the choice easier to read.
+4. **Within a series**, find duplicates **by eye on the current crops**: one sheet per series with every photo as it will be published, judged against the strict rule above. Pixel similarity (correlation of downscaled frames or crops) did not separate duplicates from similar frames: use it at most to sort, never to decide.
 
 Thumbnails: the JPEGs embedded in each NEF are fast and need no Lightroom call, but show the full frame, not the crop. On the Z 8, `exiftool -b -JpgFromRaw` is the full 8256×5504 image (≈1.2 MB, 0.2 s), the one to judge focus on; `-PreviewImage` is a small one. Lightroom's cached previews (`Previews.lrdata`) are cropped (see workflow.md). For sharpness at 100%, look in Lightroom or use `get_photo_preview` with `region` on the head.
 
@@ -47,7 +48,9 @@ For each series decide `keep` or `drop` for **every** photo (picked and unpicked
 - keep: "best eye", "only flight shot", "female", "habitat", "only photo of this species"
 - drop: "near-duplicate of RN0_7856 (eye softer)", "head turned away", "twig over eye"
 
-Start from the user's current picks: they have already made a choice. Suggest changes only where a rule above clearly applies, and say why. Don't drop the only photo of a species.
+Start from the user's current picks: they have already made a choice. Suggest a drop only for a true duplicate (rule 3); don't drop a photo for being weaker, "head turned away" or redundant in your view. Don't drop the only photo of a species.
+
+**Thumbnails must show the current crop.** Build review thumbnails from the crop as it is in the catalog *now* (embedded full frame + current CropLeft/Top/Right/Bottom), not from Lightroom's cached previews or an earlier work folder: after a recrop pass, old thumbnails showed birds as cut and misled the user.
 
 ## Interactive review → apply
 Script: `scripts/selection_review.py` (Python 3, standard library only).

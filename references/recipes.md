@@ -113,11 +113,13 @@ Global Shadows +70…+80 is not enough when the head is in its own shadow (Black
 | Head/eye lost in black, shade | exposure +0.3, shadows +45, blacks +5, texture +10 | Black Catbird in shade |
 | Black bird, head dark but plumage reads | exposure +0.15…+0.2, shadows +30…+35, blacks −5, texture +8 | Melodious Blackbird, Black-cowled Oriole (all-black side) |
 | Dark brown/grey head in shade | exposure +0.2, shadows +30, blacks 0, texture +8 | Golden-fronted Woodpecker head in shade |
-| Black-and-yellow bird, head partly in sun | exposure +0.4, shadows +50, blacks +20, highlights −25 | Black-cowled Oriole RN0_9279 |
+| Bird in dappled light (leaf shade on the head, part in sun) | **no mask**: the lift brightens the shade patches and looks fake | Black-cowled Oriole RN0_9279: the user preferred the before |
 | Mostly reads, eye a bit lost | exposure +0.3, shadows +40, blacks +15, texture +5 | Common Black Hawk in side light |
-| Night or high-ISO bird in flight, head dark | exposure +0.4, shadows +50, blacks +20 (with Denoise 75) | Yellow-crowned Night-Heron at dusk |
+| Bird in flight against flat sky, high ISO | **no mask**: the subject edge shows as a fake contour (halo) | Yellow-crowned Night-Heron at dusk RN0_0476: before "much better" |
 | Backlit bird against white sky | **no lift**: at most shadows +15, blacks −10 | woodpecker underside against overcast sky: a lift washed it out |
 | Head and eye already read | **no mask** | sunlit hawks, birds in good light (RN0_1958 Green Heron was better before a push) |
+
+**When a mask helps:** a perched bird in even shade, whose head is lost in black (user: catbird "slightly better after", Common Black Hawk "nicer after"). Expect small gains; the global Shadows lift does most of the work. Results sit at the limit of the noise, so keep the lift small at high ISO.
 
 **First try was too strong (pass 3, 2026-12-08):** exposure +0.5 / shadows +60 / **blacks +25** turned the Melodious Blackbird and an oriole blue-grey, the catbird slate, and washed out two woodpeckers. Positive Blacks in the mask is what greys a black bird: keep mask Blacks ≤ +5 on black birds and lift with Shadows instead. Always compare the head before/after at 100% on the export.
 

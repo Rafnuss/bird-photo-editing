@@ -83,4 +83,5 @@ Read from the catalog history (their edits vs ours). These override the earlier 
 - Denoise scaled to brightening on 166 high-ISO picks (75 on 58 strong night/shade pushes with Texture 0, 65 on 108): table in detail.md.
 - Subject masks on 9 dark birds whose head or eye was lost; 9 other black candidates and the birds in flight were judged fine and left alone. Values per case in recipes.md ("head and eye must read").
 - Keep showing a before/after page (same-size exports plus 100% head crops) for anything uncertain.
+- **User's review of pass 3:** "generally the after is better, although at the limit of the noise". Catbird slightly better after; Black-cowled Oriole RN0_9275 equally good, "none being perfect"; RN0_9279 looked "a little bit fake", with the leaf shade on the head the likely cause, so its mask was neutralised; night-heron in flight RN0_0476: the mask made "fake contour around the bird", neutralised; Common Black Hawk nicer after; the Denoise samples and the 4 unmasked birds were all good.
 
