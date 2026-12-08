@@ -58,6 +58,7 @@ Then **carry over to the series** (the same bird must look the same in every fra
 ## References
 - references/selection.md: flag strategy, what to keep, near-duplicates, building series, the interactive review page and how to apply it.
 - scripts/selection_review.py: the review page plus a localhost server that saves `decisions.json` on submit (standard library only).
+- scripts/crop_cut_sheets.py: contact sheets with each crop drawn on the frame, to find cut birds before export (Pillow).
 - references/workflow.md: full process (prepare, calibrate, series, review), step table with goals and done criteria.
 - references/recipes.md: diagnosis → fix table (global and masked) and starting points per situation.
 - references/detail.md: Denoise, sharpening, Texture vs Clarity, noise checks.

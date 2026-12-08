@@ -13,7 +13,7 @@ It covers:
 | **Style calibration** | renders Natural / Clean & bright / Rich / Moody options on a few photos and records the answers as a style profile | `references/style-calibration.md` |
 | **Tone and colour** | diagnosis → fix table and starting points by situation (dark bird in shade, black bird in flight, white bird, waterbirds in soft light, head and eye of black birds) | `references/recipes.md` |
 | **Detail** | AI Denoise scaled to ISO and brightening, sharpening with edge masking, Texture vs Clarity | `references/detail.md` |
-| **Workflow** | snapshots before every batch write, review collections, fair before/after pages (same-size Lightroom exports), scripted bulk calls | `references/workflow.md`, `references/lightroom-mcp.md` |
+| **Workflow** | snapshots before every batch write, review collections, fair before/after pages (same-size Lightroom exports), scripted bulk calls, crop check for cut birds, export per eBird checklist with corrected capture times | `references/workflow.md`, `references/lightroom-mcp.md`, `scripts/crop_cut_sheets.py` |
 | **Ethics** | what eBird / Macaulay and photo contests allow (no adding or removing content that changes the record) | `references/ethics.md` |
 
 Edits are non-destructive (develop settings, snapshots, virtual copies); the skill never
