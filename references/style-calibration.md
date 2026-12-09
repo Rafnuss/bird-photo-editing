@@ -85,3 +85,17 @@ Read from the catalog history (their edits vs ours). These override the earlier 
 - Keep showing a before/after page (same-size exports plus 100% head crops) for anything uncertain.
 - **User's review of pass 3:** "generally the after is better, although at the limit of the noise". Catbird slightly better after; Black-cowled Oriole RN0_9275 equally good, "none being perfect"; RN0_9279 looked "a little bit fake", with the leaf shade on the head the likely cause, so its mask was neutralised; night-heron in flight RN0_0476: the mask made "fake contour around the bird", neutralised; Common Black Hawk nicer after; the Denoise samples and the 4 unmasked birds were all good.
 
+
+### Final-export fixes (2026-12-08/09): Exposure must follow the camera's exposure compensation
+The user flagged single photos after the export. All of them come from one cause: the tone preset ignored the exposure compensation (EC) used in the camera.
+
+**RN0_7195, pewee on a bare branch against pale sky**
+- The user rejected the final export: the sky was blown to pure white and the bird looked faded. Cause: shot at +3 EV, then WB 7500 K, Whites +20 and Shadows +80 on top.
+- Fix: WB back to about 5300 K, Exposure −0.5, Highlights −80, Whites −30, Shadows +45, Blacks −15, Contrast +10, Dehaze +8.
+- Rule: on a pale sky background the sky should stay light blue with some tone. If the frame is already bright (positive exposure compensation), don't apply the usual Shadows +70…+80 and a warm WB on top; lower Whites and Exposure first.
+
+**RN0_7282, Collared Aracari in deep shade**
+- RN0_7282 (Collared Aracari in deep shade, shot at −1 EV): the user said "too dark". Exposure +0.1 was far too little. Fix: Exposure +1.45, Shadows +90, Highlights −90, subject mask only Shadows +25 / Blacks +5 (a stronger mask made the bird look brighter than its shade: the user rejected it), and calm the green foreground blobs (green saturation −15, luminance −10). Rule: compensate for negative exposure compensation in shade; the camera's EC is a hint for how far the Exposure slider should go, in either direction.
+
+**Bat Falcon series**
+- Bat Falcon series RN0_0205/0207/0209 (on a pole under grey overcast, shot at +2.7 EV): "too light". Fix on all three: Exposure −0.7, Highlights −70, Whites −25, Shadows +35, Blacks −20, Contrast +18, Dehaze +10. Same rule as RN0_7195: when the camera EC is strongly positive against the sky, take Exposure down and keep the sky grey or blue with tone; never stack Shadows +90 and positive Whites on top.

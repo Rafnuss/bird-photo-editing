@@ -103,6 +103,8 @@ All numbers are **starting points** for the look–change–look loop, not answe
 | Square or panorama on an ordinary photo | Back to 3:2 (2:3 for tall birds); keep creative formats for the best few |
 | Flock or group | No bird cut by the frame edge |
 | Yellow cast / loud colour on green | WB cooler (Custom), Vibrance 10–15 |
+| Sky blown white, bird faded (shot at +2…+3 EV against sky) | Exposure −0.5…−0.7, Highlights −70…−90, Whites −25…−30, Shadows +35…+45, Blacks −15…−20, Contrast +10…+18, Dehaze +8…+10; WB back to neutral if warmed (pale blue sky stays blue) |
+| Whole scene too dark (shot at −1 EV in shade) | Exposure about +1.5, Shadows +90, Highlights −90; subject mask light (Shadows +25, Blacks +5) so the bird is not brighter than its surroundings; calm bright foreground greens (Sat −15, Lum −10) |
 | Sharpening | Sharpness 40, **SharpenEdgeMasking 40–45** (only edges get sharpened, not background noise) |
 
 ## Black or dark bird perched: the head and eye must read (pass 3, 2026-12-08)
